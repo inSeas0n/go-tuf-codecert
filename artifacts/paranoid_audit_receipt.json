@@ -9,14 +9,13 @@
     "con-ron",
     "lean-kernel-challenge",
     "leanchecker-paranoid",
-    "nanoda_bin",
-    "qed-leaf",
-    "qed-leaf-exec-boundary"
+    "nanoda_bin"
   ],
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.37.0"
   ],
-  "include_staging": true,
+  "site_root": "",
+  "include_staging": false,
   "online": false,
   "total_repos": 1,
   "failed_repos": 0,
@@ -28,11 +27,11 @@
       "doi_synced": true,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 109,
+      "sha256_count": 112,
       "sha256_written": true,
       "ux_checked": true,
       "ux_clean": true,
-      "readme_bytes": 7211,
+      "readme_bytes": 7226,
       "readme_badges": 5,
       "readme_max_para_words": 58,
       "llms_txt_bytes": 2262,
@@ -47,38 +46,14 @@
         "con-ron",
         "lean-kernel-challenge",
         "leanchecker-paranoid",
-        "nanoda_bin",
-        "qed-leaf",
-        "qed-leaf-exec-boundary"
+        "nanoda_bin"
       ],
       "kernels_skipped": [
         "lean4lean:incompatible_olean_header_v4.37.0"
       ],
       "paranoid_checked_files": 1,
       "paranoid_theorems_checked": 39,
-      "qed_leaf_status": "PASS_QED_LEAF",
-      "qed_leaf_modules_checked": 34,
       "palomar_ready": true,
-      "qed_leaf": {
-        "schema_version": "palomar.kernel7.qed_leaf.dual_ledger.v1",
-        "passed": true,
-        "verdict": "PASS_KERNEL7_QED_LEAF",
-        "outcome": "passed",
-        "pre_import_blocked": false,
-        "pre_import_initialize_clean": true,
-        "lean_env_inspected": true,
-        "lake_dirs_checked": [
-          "lean"
-        ],
-        "modules_scanned_count": 34,
-        "inspected_const_count": 342,
-        "inspected_theorem_count": 133,
-        "comparator_target_theorems": 39,
-        "comparator_found_theorems": 39,
-        "trust_critical_count": 0,
-        "cli_driver_only_count": 0,
-        "readonly_verified": true
-      },
       "trust_profile": {
         "checking_class": "C3",
         "artifact_boundary": "A",

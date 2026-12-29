@@ -1,0 +1,354 @@
+[
+  {
+    "ref_id": "ref-1",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "The Lean 4 Theorem Prover and Programming Language",
+        "found": "The Lean 4 Theorem Prover and Programming Language"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Leonardo",
+            "de Moura",
+            "person"
+          ],
+          [
+            "Sebastian",
+            "Ullrich",
+            "person"
+          ]
+        ],
+        "found": [
+          "Leonardo de Moura",
+          "Sebastian Ullrich"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2021",
+        "found": "2021"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Automated Deduction – CADE 28, Lecture Notes in Computer Science",
+        "found": "Lecture Notes in Computer Science"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "625-635",
+        "found": "625-635"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1007/978-3-030-79876-5_37",
+        "found": "10.1007/978-3-030-79876-5_37"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W3178506813",
+    "crossref_doi": "10.1007/978-3-030-79876-5_37",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W3178506813"
+    ]
+  },
+  {
+    "ref_id": "ref-2",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Survivable Key Compromise in Software Update Systems",
+        "found": "Survivable key compromise in software update systems"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Justin",
+            "Samuel",
+            "person"
+          ],
+          [
+            "Nick",
+            "Mathewson",
+            "person"
+          ],
+          [
+            "Justin",
+            "Cappos",
+            "person"
+          ],
+          [
+            "Roger",
+            "Dingledine",
+            "person"
+          ]
+        ],
+        "found": [
+          "Justin Samuel",
+          "Nick Mathewson",
+          "Justin Cappos",
+          "Roger Dingledine"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2010",
+        "found": "2010"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the 17th ACM Conference on Computer and Communications Security (CCS '10)",
+        "found": "ACM SIGSAC Conference on Computer and Communications Security (CCS)"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "61-72",
+        "found": "61-72"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1145/1866307.1866315",
+        "found": "10.1145/1866307.1866315"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2114016378",
+    "crossref_doi": "10.1145/1866307.1866315",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2114016378"
+    ]
+  },
+  {
+    "ref_id": "ref-3",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Diplomat: Using Delegations to Protect Community Repositories",
+        "found": "Diplomat: using delegations to protect community repositories"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Trishank Karthik",
+            "Kuppusamy",
+            "person"
+          ],
+          [
+            "Santiago",
+            "Torres-Arias",
+            "person"
+          ],
+          [
+            "Vladimir",
+            "Diaz",
+            "person"
+          ],
+          [
+            "Justin",
+            "Cappos",
+            "person"
+          ]
+        ],
+        "found": [
+          "Trishank Karthik Kuppusamy",
+          "Santiago Torres-Arias",
+          "Vladimir Diaz",
+          "Justin Cappos"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2016",
+        "found": "2016"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "13th USENIX Symposium on Networked Systems Design and Implementation (NSDI '16)",
+        "found": "Networked Systems Design and Implementation"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "567-581",
+        "found": "567-581"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2309925045",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2309925045"
+    ]
+  },
+  {
+    "ref_id": "ref-4",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Mercury: Bandwidth-Effective Prevention of Rollback Attacks Against Community Repositories",
+        "found": "Mercury: Bandwidth-effective prevention of rollback attacks against community repositories"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Trishank Karthik",
+            "Kuppusamy",
+            "person"
+          ],
+          [
+            "Vladimir",
+            "Diaz",
+            "person"
+          ],
+          [
+            "Justin",
+            "Cappos",
+            "person"
+          ]
+        ],
+        "found": [
+          "Trishank Karthik Kuppusamy",
+          "Vladimir Diaz",
+          "Justin Cappos"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2017",
+        "found": "2017"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "2017 USENIX Annual Technical Conference (USENIX ATC '17)",
+        "found": "USENIX Annual Technical Conference"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "673-688",
+        "found": "673-688"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2740863337",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2740863337"
+    ]
+  },
+  {
+    "ref_id": "ref-5",
+    "status": "CORRECT",
+    "matched_source": "web_search",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "PEP 458 – Secure PyPI downloads with signed repository metadata",
+        "found": "PEP 458 – Secure PyPI downloads with signed repository metadata"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Trishank Karthik",
+            "Kuppusamy",
+            "person"
+          ],
+          [
+            "Vladimir",
+            "Diaz",
+            "person"
+          ],
+          [
+            "Marina",
+            "Moore",
+            "person"
+          ],
+          [
+            "Lukas",
+            "Puehringer",
+            "person"
+          ],
+          [
+            "Joshua",
+            "Lock",
+            "person"
+          ],
+          [
+            "Lois Anne",
+            "DeLong",
+            "person"
+          ],
+          [
+            "Justin",
+            "Cappos",
+            "person"
+          ]
+        ],
+        "found": [
+          "Trishank Karthik Kuppusamy",
+          "Vladimir Diaz",
+          "Marina Moore",
+          "Lukas Puehringer",
+          "Joshua Lock",
+          "Lois Anne DeLong",
+          "Justin Cappos"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2013",
+        "found": "2013"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Python Enhancement Proposal 458",
+        "found": "Python Enhancement Proposals (PEP 458)"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": null,
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://peps.python.org/pep-0458/"
+    ],
+    "fulltext_source": "web_search",
+    "fulltext_url": "https://peps.python.org/pep-0458/"
+  }
+]

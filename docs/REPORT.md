@@ -15,7 +15,7 @@ To bridge formal models to live unmodified Go code without inline re-implementat
 
 - **Live Lean-vs-Go Golden-Vector Parity:** `80/80` exact agreement (`20` unique vectors per family: `40` accept + `40` reject; `0` inline stubs), live measured Pearson `r = 1.0`, integer gate `20 * 80 >= 17 * 80` (`100.0%`), verified with live mutation negative control (`tests/test_diffo_golden_parity.py`).
 - **Isolated `TemporaryDirectory()` CVE-Reintroduction:** `8/8 PASS_BUG_CAUGHT` (`0` silent-pass mirages, `0` compile-error mirages, `live_repo_unchanged: true`, confirmed by both `scripts/run_cve_reintro.py` and `rc trust-audit cve-reintro`).
-- **Palomar Multi-Kernel + Kernel #6 / Kernel #7 Certification:** `5/5` external Lean 4 kernels passed (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`) over all `39` `Challenge.lean` headlines (`comparator_hash: 9b5354ebc959cd01...`), Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled constants outside Tier-1 `Spec/`), Kernel #7 `QED_LEAF` (`341` compiled constants inspected, `0` `partial`/`unsafe`/`initialize` findings), and `6/6` kernel-refuted negative controls (`lean/neg/neg_01..neg_06.lean`, `rc = 1`).
+- **Palomar Multi-Kernel + Kernel #6 / Kernel #7 Certification:** `5/5` external Lean 4 kernels passed (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`) over all `39` `Challenge.lean` headlines (`comparator_hash: 9b5354ebc959cd01...`), Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled constants outside Tier-1 `Spec/`), Kernel #7 `QED_LEAF` (`342` compiled constants inspected, `0` `partial`/`unsafe`/`initialize` findings), and `6/6` kernel-refuted negative controls (`lean/neg/neg_01..neg_06.lean`, `rc = 1`).
 - **Anti-Goodhart Dual-TCB:** Tier-1 human-audited security specification (`lean/GoTufCodeCert/Spec/SecuritySpec.lean`) comprises `27 / 5,066` project-owned LOC (**`0.5330% <= 5.0%`**, strictly excluding the vendored `12,749` stripped / `15,931` raw LOC `ConstellationCoreSingle.lean` canon), reconciling with `rc trust-audit boundary` (`16,652 + 27 + 1,136 = 17,815`, `0` Lean LOC delta).
 - **Defensive Offline `v2.6.0` Live Audit:** `13/13` defensive checks pass with `0` unpatched defects (`status: CLEAR_PUBLIC_PATCHED_UPSTREAM`, `auto_embargo_latched: false`, `0` Go `"unsafe"`/`"C"` imports).
 
@@ -27,14 +27,14 @@ TUF was introduced by Samuel et al. [2] to preserve repository integrity under p
 
 | Case | Advisory / CVE | Family | `go-tuf v2.6.0` Source Anchor | Lean Disproof (`[]` Axioms) | Witness Token |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `01a` | `CVE-2026-23992` (`GHSA-fphv-w9fq-2525`) | Threshold | `metadata/metadata.go:L388` (`roleThreshold < 1`, `= 0`) | `h01a_reverted_zero_violates_spec` | `WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS` |
-| `01b` | `CVE-2026-23992` (`GHSA-fphv-w9fq-2525`) | Threshold | `metadata/metadata.go:L388` (`TargetsType` `< 0`) | `h01b_reverted_neg_violates_spec` | `WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS` |
-| `02a` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L445-L461` (`signingKeys[fingerprint]`) | `h02a_reverted_keyid_double_count_violates_spec` | `WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT` |
-| `02b` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L1055-L1064` (`checkUniqueSignatures`) | `h02b_reverted_dup_sig_keyid_violates_spec` | `WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS` |
-| `03a` | `CVE-2022-29173` (`GHSA-66x3-6cw3-v5gj`) | Rollback | `metadata/trustedmetadata/trustedmetadata.go:L121-L228` | `h03a_reverted_rollback_violates_spec` | `WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS` |
-| `03b` | `CVE-2022-29173` (`GHSA-66x3-6cw3-v5gj`) | Freshness | `metadata/trustedmetadata/trustedmetadata.go:L157,L244,L342` | `h03b_reverted_expiry_violates_spec` | `WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS` |
-| `04a` | `CVE-2026-23991` (`GHSA-846p-jg2w-w324`) | Pre-Verify | `metadata/metadata.go:L1082-L1091` (`checkType` comma-ok) | `h04a_reverted_checktype_violates_spec` | `WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS` |
-| `04b` | `CVE-2026-24686` (`GHSA-jqc5-w2xx-5vq4`) | Cache Path | `metadata/multirepo/multirepo.go:L504` & `updater.go:L843` | `h04b_reverted_traversal_violates_spec` | `WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL` |
+| `01a` | `CVE-2026-23992` (`GHSA-fphv-w9fq-2525`) | Threshold | `metadata/metadata.go:L429` (`roleThreshold < 1`, `= 0`) | `h01a_reverted_zero_violates_spec` | `WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS` |
+| `01b` | `CVE-2026-23992` (`GHSA-fphv-w9fq-2525`) | Threshold | `metadata/metadata.go:L429` (`TargetsType` `< 0`) | `h01b_reverted_neg_violates_spec` | `WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS` |
+| `02a` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L499-L517` (`signingKeys[fingerprint]`) | `h02a_reverted_keyid_double_count_violates_spec` | `WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT` |
+| `02b` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L1053-L1062` (`checkUniqueSignatures`) | `h02b_reverted_dup_sig_keyid_violates_spec` | `WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS` |
+| `03a` | `CVE-2022-29173` (`GHSA-66x3-6cw3-v5gj`) | Rollback | `metadata/trustedmetadata/trustedmetadata.go:L133,L138,L147,L236` | `h03a_reverted_rollback_violates_spec` | `WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS` |
+| `03b` | `CVE-2022-29173` (`GHSA-66x3-6cw3-v5gj`) | Freshness | `metadata/trustedmetadata/trustedmetadata.go:L168,L258,L345` | `h03b_reverted_expiry_violates_spec` | `WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS` |
+| `04a` | `CVE-2026-23991` (`GHSA-846p-jg2w-w324`) | Pre-Verify | `metadata/metadata.go:L1086-L1093` (`checkType` comma-ok) | `h04a_reverted_checktype_violates_spec` | `WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS` |
+| `04b` | `CVE-2026-24686` (`GHSA-jqc5-w2xx-5vq4`) | Cache Path | `metadata/multirepo/multirepo.go:L511-L516` & `updater.go:L861` | `h04b_reverted_traversal_violates_spec` | `WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL` |
 
 ---
 
@@ -75,4 +75,4 @@ Across all `80` vectors, live parity is `80/80` (`r = 1.0`, `20 * 80 >= 17 * 80`
 2. Justin Samuel, Nick Mathewson, Justin Cappos, and Roger Dingledine. *Survivable Key Compromise in Software Update Systems*. In Proceedings of the 17th ACM Conference on Computer and Communications Security (CCS '10), pp. 61–72, ACM, October 2010. DOI: [10.1145/1866307.1866315](https://doi.org/10.1145/1866307.1866315)
 3. Trishank Karthik Kuppusamy, Santiago Torres-Arias, Vladimir Diaz, and Justin Cappos. *Diplomat: Using Delegations to Protect Community Repositories*. In 13th USENIX Symposium on Networked Systems Design and Implementation (NSDI '16), pp. 567–581, USENIX Association, March 2016.
 4. Trishank Karthik Kuppusamy, Vladimir Diaz, and Justin Cappos. *Mercury: Bandwidth-Effective Prevention of Rollback Attacks Against Community Repositories*. In 2017 USENIX Annual Technical Conference (USENIX ATC '17), pp. 673–688, USENIX Association, July 2017.
-5. Trishank Karthik Kuppusamy and Vladimir Diaz. *PEP 458 – Secure PyPI downloads with signed repository metadata*. Python Enhancement Proposal 458, Python Software Foundation, October 2013. URL: [https://peps.python.org/pep-0458/](https://peps.python.org/pep-0458/)
+5. Trishank Karthik Kuppusamy, Vladimir Diaz, Marina Moore, Lukas Puehringer, Joshua Lock, Lois Anne DeLong, and Justin Cappos. *PEP 458 – Secure PyPI downloads with signed repository metadata*. Python Enhancement Proposal 458, Python Software Foundation, September 2013. URL: [https://peps.python.org/pep-0458/](https://peps.python.org/pep-0458/)

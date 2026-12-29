@@ -17,14 +17,14 @@ Machine-checked Pure-`Init` Lean `4.37.0` real-code formal verification of **`th
 
 | Case | Advisory / CVE | Family | `go-tuf v2.6.0` Source Anchor | Lean Disproof (`[]` Axioms) | Go Reintro |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `01a` | `CVE-2026-23992` | Threshold | `metadata/metadata.go:L388` (`roleThreshold < 1`, `= 0`) | `h01a_reverted_zero_violates_spec` | `PASS_BUG_CAUGHT` |
-| `01b` | `CVE-2026-23992` | Threshold | `metadata/metadata.go:L388` (`TargetsType` `< 0`) | `h01b_reverted_neg_violates_spec` | `PASS_BUG_CAUGHT` |
-| `02a` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L445-L461` (`signingKeys[fingerprint]`) | `h02a_reverted_keyid_double_count_violates_spec` | `PASS_BUG_CAUGHT` |
-| `02b` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L1055-L1064` (`checkUniqueSignatures`) | `h02b_reverted_dup_sig_keyid_violates_spec` | `PASS_BUG_CAUGHT` |
-| `03a` | `CVE-2022-29173` | Rollback | `metadata/trustedmetadata/trustedmetadata.go:L121-L228` | `h03a_reverted_rollback_violates_spec` | `PASS_BUG_CAUGHT` |
-| `03b` | `CVE-2022-29173` | Freshness | `metadata/trustedmetadata/trustedmetadata.go:L157,L244,L342` | `h03b_reverted_expiry_violates_spec` | `PASS_BUG_CAUGHT` |
-| `04a` | `CVE-2026-23991` | Pre-Verify | `metadata/metadata.go:L1082-L1091` (`checkType` comma-ok) | `h04a_reverted_checktype_violates_spec` | `PASS_BUG_CAUGHT` |
-| `04b` | `CVE-2026-24686` | Cache Path | `metadata/multirepo/multirepo.go:L504` & `updater.go:L843` | `h04b_reverted_traversal_violates_spec` | `PASS_BUG_CAUGHT` |
+| `01a` | `CVE-2026-23992` | Threshold | `metadata/metadata.go:L429` (`roleThreshold < 1`, `= 0`) | `h01a_reverted_zero_violates_spec` | `PASS_BUG_CAUGHT` |
+| `01b` | `CVE-2026-23992` | Threshold | `metadata/metadata.go:L429` (`TargetsType` `< 0`) | `h01b_reverted_neg_violates_spec` | `PASS_BUG_CAUGHT` |
+| `02a` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L499-L517` (`signingKeys[fingerprint]`) | `h02a_reverted_keyid_double_count_violates_spec` | `PASS_BUG_CAUGHT` |
+| `02b` | `GHSA-3633-5h82-39pq` | Key Quorum | `metadata/metadata.go:L1053-L1062` (`checkUniqueSignatures`) | `h02b_reverted_dup_sig_keyid_violates_spec` | `PASS_BUG_CAUGHT` |
+| `03a` | `CVE-2022-29173` | Rollback | `metadata/trustedmetadata/trustedmetadata.go:L133,L138,L147,L236` | `h03a_reverted_rollback_violates_spec` | `PASS_BUG_CAUGHT` |
+| `03b` | `CVE-2022-29173` | Freshness | `metadata/trustedmetadata/trustedmetadata.go:L168,L258,L345` | `h03b_reverted_expiry_violates_spec` | `PASS_BUG_CAUGHT` |
+| `04a` | `CVE-2026-23991` | Pre-Verify | `metadata/metadata.go:L1086-L1093` (`checkType` comma-ok) | `h04a_reverted_checktype_violates_spec` | `PASS_BUG_CAUGHT` |
+| `04b` | `CVE-2026-24686` | Cache Path | `metadata/multirepo/multirepo.go:L511-L516` & `updater.go:L861` | `h04b_reverted_traversal_violates_spec` | `PASS_BUG_CAUGHT` |
 
 Offline defensive audit of pinned `v2.6.0` reports **`CLEAR_PUBLIC_PATCHED_UPSTREAM`** (`13/13` checks passing across all core advisories plus `GHSA-h95j-g597-frvp`, `GHSA-x8f5-9qx3-7q7m`, `GHSA-p9vg-j8w2-32cq`, and `CVE-2024-47534`, `0` unpatched defects, `0` Go `"unsafe"`/`"C"`/`//go:linkname` imports).
 
