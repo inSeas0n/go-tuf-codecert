@@ -1,0 +1,36 @@
+{
+  "title": "GoTufCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of go-tuf v2.6.0",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-29",
+  "description": "Machine-checked Pure-Init Lean 4.37.0 real-code formal verification of theupdateframework/go-tuf v2.6.0 (commit 04f3122f8e27b8a2f73c521c6f3ae2282a7c043a) across four core security families (CVE-2026-23992, GHSA-3633-5h82-39pq, CVE-2022-29173, CVE-2026-23991 / CVE-2026-24686). Ships 45 public project-owned theorems (33 zero-axiom [], 12 [propext]; 57 owned / 1,172 repo-wide declarations including vendored ConstellationCore v2.10.0), 39 Palomar 5-kernel axiom-pinned headlines, Kernel #6 PASS_TRUSTED_CLOSURE (0 smuggled), 6/6 failing negative controls, 80/80 live Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 8/8 isolated TempDir CVE-reintroduction PASS_BUG_CAUGHT catches, and 0.5330% project-owned Tier-1 Dual-TCB (27 / 5,066 LOC, excluding 12,749 stripped / 15,931 raw LOC vendored canon). Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Springer Nature, CNCF, or The Update Framework.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "The Update Framework",
+    "go-tuf",
+    "Software Supply Chain Security",
+    "Go Security",
+    "Palomar Multi-Kernel",
+    "CVE Reintroduction"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/go-tuf-codecert",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+--- a/metadata/metadata.go
++++ b/metadata/metadata.go
+@@ -1083,14 +1083,8 @@
+ 	if err := json.Unmarshal(data, &m); err != nil {
+ 		return err
+ 	}
+-	signed, ok := m["signed"].(map[string]any)
+-	if !ok {
+-		return &ErrValue{Msg: "metadata 'signed' field is missing or not an object"}
+-	}
+-	signedType, ok := signed["_type"].(string)
+-	if !ok {
+-		return &ErrValue{Msg: "no _type found in signed"}
+-	}
++	signed := m["signed"].(map[string]any)
++	signedType := signed["_type"].(string)
+ 
+ 	switch i.(type) {
+ 	case *RootType:

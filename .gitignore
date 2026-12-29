@@ -1,0 +1,13 @@
+/third_party/
+/.venv/
+/uv.lock
+/.pytest_cache/
+/.ruff_cache/
+/__pycache__/
+**/__pycache__/
+*.pyc
+/lean/.lake/
+/out/
+/scratch/
+.DS_Store
+Thumbs.db

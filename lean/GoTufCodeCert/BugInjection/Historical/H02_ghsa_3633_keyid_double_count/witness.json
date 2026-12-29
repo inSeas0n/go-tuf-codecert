@@ -1,0 +1,34 @@
+{
+  "slot": "H02_ghsa_3633_keyid_double_count",
+  "advisory_id": "GHSA-3633-5h82-39pq",
+  "ghsa_id": "GHSA-3633-5h82-39pq",
+  "severity": "LOW",
+  "patched_version": "v2.4.2",
+  "lean_combined_disproof": "GoTufCodeCert.BugInjection.Historical.H02.h02_reverted_violates_spec",
+  "sub_cases": [
+    {
+      "case_id": "02a",
+      "advisory_id": "GHSA-3633-5h82-39pq",
+      "ghsa_id": "GHSA-3633-5h82-39pq",
+      "patch": "patches/02a_ghsa_3633_pkix_key_dedup.diff",
+      "patch_sha256": "556096187ec329878b84e915bd63493a7780e8c036ba388676d2ad3eb04d4d61",
+      "witness_token": "WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H02.h02a_reverted_keyid_double_count_violates_spec"
+    },
+    {
+      "case_id": "02b",
+      "advisory_id": "GHSA-3633-5h82-39pq",
+      "ghsa_id": "GHSA-3633-5h82-39pq",
+      "patch": "patches/02b_ghsa_3633_dup_keyid_signatures.diff",
+      "patch_sha256": "905dd36749c0f97a10460a51eaa5cf1165ec2586ebe81d95487cfeba7df44ca6",
+      "witness_token": "WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H02.h02b_reverted_dup_sig_keyid_violates_spec"
+    }
+  ]
+}

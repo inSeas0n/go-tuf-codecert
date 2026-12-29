@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use GoTufCodeCert in academic or security-engineering work, please cite it as below."
+type: software
+title: "GoTufCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of go-tuf v2.6.0"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/inSeas0n/go-tuf-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 real-code formal verification of theupdateframework/go-tuf v2.6.0
+  across four core security families (CVE-2026-23992, GHSA-3633-5h82-39pq, CVE-2022-29173,
+  CVE-2026-23991 / CVE-2026-24686), backed by 45 public project-owned theorems (<= {propext},
+  0 Classical.choice, 0 Quot.sound, 0 sorryAx), Palomar 5-kernel replay + Kernel #6/#7 audits,
+  80/80 live Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 8/8 isolated TempDir
+  CVE-reintroduction catches, and 0.5330% project-owned Tier-1 Dual-TCB (27 / 5,066 LOC,
+  excluding vendored ConstellationCore v2.10.0).
+keywords:
+  - formal-verification
+  - lean4
+  - go-tuf
+  - the-update-framework
+  - cryptography
+  - software-supply-chain
+  - go
+  - palomar

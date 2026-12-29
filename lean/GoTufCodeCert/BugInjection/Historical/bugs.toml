@@ -1,0 +1,37 @@
+# Historical CVE/GHSA slots for GoTufCodeCert (theupdateframework/go-tuf v2.6.0)
+[[bugs]]
+id = "H01_cve_2026_23992_zero_threshold"
+advisory_id = "CVE-2026-23992"
+ghsa_id = "GHSA-fphv-w9fq-2525"
+severity = "MEDIUM"
+patched_version = "v2.3.1"
+sub_cases = ["01a", "01b"]
+lean_disproof = "GoTufCodeCert.BugInjection.Historical.H01.h01_reverted_violates_spec"
+
+[[bugs]]
+id = "H02_ghsa_3633_keyid_double_count"
+advisory_id = "GHSA-3633-5h82-39pq"
+ghsa_id = "GHSA-3633-5h82-39pq"
+severity = "LOW"
+patched_version = "v2.4.2"
+sub_cases = ["02a", "02b"]
+lean_disproof = "GoTufCodeCert.BugInjection.Historical.H02.h02_reverted_violates_spec"
+
+[[bugs]]
+id = "H03_cve_2022_29173_role_rollback"
+advisory_id = "CVE-2022-29173"
+ghsa_id = "GHSA-66x3-6cw3-v5gj"
+severity = "HIGH"
+patched_version = "v0.3.0 / v2.0.0"
+sub_cases = ["03a", "03b"]
+lean_disproof = "GoTufCodeCert.BugInjection.Historical.H03.h03_reverted_violates_spec"
+
+[[bugs]]
+id = "H04_cve_2026_23991_parse_and_traversal"
+advisory_id = "CVE-2026-23991"
+ghsa_id = "GHSA-846p-jg2w-w324"
+severity = "MEDIUM"
+patched_version = "v2.3.1 / v2.4.1"
+sub_cases = ["04a", "04b"]
+lean_disproof = "GoTufCodeCert.BugInjection.Historical.H04.h04_reverted_violates_spec"
+

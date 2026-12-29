@@ -1,0 +1,147 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "go-tuf-codecert",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "01a",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS",
+        "WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS', 'WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS']",
+      "stdout_tail": "=== RUN   TestWitness01a_ZeroThresholdBypass\n    golden_vectors_parity_test.go:922: WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS: VerifyDelegate accepted unsigned timestamp with threshold=0\n--- FAIL: TestWitness01a_ZeroThresholdBypass (0.03s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t2.386s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "01b",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS",
+        "WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS', 'WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS']",
+      "stdout_tail": "=== RUN   TestWitness01b_NegThresholdDelegationBypass\n    golden_vectors_parity_test.go:943: WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS: VerifyDelegate accepted unsigned delegated targets with threshold=-1\n--- FAIL: TestWitness01b_NegThresholdDelegationBypass (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t2.850s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "02a",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT",
+        "WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT', 'WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT']",
+      "stdout_tail": "=== RUN   TestWitness02a_PKIXKeyIDDoubleCount\n    golden_vectors_parity_test.go:974: WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT: single ECDSA public key under 2 keyIDs satisfied threshold=2\n--- FAIL: TestWitness02a_PKIXKeyIDDoubleCount (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.422s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "02b",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS",
+        "WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS', 'WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS']",
+      "stdout_tail": "=== RUN   TestWitness02b_DupKeyIDSigBypass\n    golden_vectors_parity_test.go:1007: WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS (2/2 clauses violated): FromBytes accepted duplicate signature keyID; VerifyDelegate accepted duplicate signature keyID\n--- FAIL: TestWitness02b_DupKeyIDSigBypass (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.354s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "03a",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS",
+        "WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS', 'WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS']",
+      "stdout_tail": "TestWitness03a_VersionRollbackBypass\n    golden_vectors_parity_test.go:1076: WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS (3/3 clauses violated): timestamp version rolled back v2->v1; timestamp snapshot meta version rolled back v2->v1; snapshot targets meta version rolled back v2->v1\n--- FAIL: TestWitness03a_VersionRollbackBypass (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t2.548s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "03b",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS",
+        "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS', 'WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS']",
+      "stdout_tail": "= RUN   TestWitness03b_ExpiryFreezeBypass\n    golden_vectors_parity_test.go:1134: WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS (3/3 clauses violated): expired timestamp accepted or wrong err: <nil>; expired snapshot accepted or wrong err: <nil>; expired targets accepted or wrong err: <nil>\n--- FAIL: TestWitness03b_ExpiryFreezeBypass (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.654s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "04a",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS",
+        "WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS', 'WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS']",
+      "stdout_tail": "\"not-an-object\"} panic=interface conversion: interface {} is string, not map[string]interface {}; payload={\"signed\":{\"_type\":123}} panic=interface conversion: interface {} is float64, not string; payload={} panic=interface conversion: interface {} is nil, not map[string]interface {}\n--- FAIL: TestWitness04a_CheckTypePanicDoS (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.452s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "04b",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL",
+        "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL', 'WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL']",
+      "stdout_tail": "err=<nil>); target cache escaped LocalTargetsDir: wrote \"<TempDir>\" outside \"<TempDir>\"\n--- FAIL: TestWitness04b_CachePathTraversal (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.171s\nFAIL",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-29T17:05:05Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

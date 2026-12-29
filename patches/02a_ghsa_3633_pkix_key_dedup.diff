@@ -1,0 +1,14 @@
+--- a/metadata/metadata.go
++++ b/metadata/metadata.go
+@@ -512,8 +512,9 @@
+ 			// failed to verify the metadata with that key ID
+ 			log.Info("Failed to verify role with key ID", "role", delegatedRole, "ID", keyID)
+ 		} else {
+-			// save the verified public-key fingerprint only if verification passed
+-			signingKeys[fingerprint] = true
++			// REVERTED GHSA-3633: keyed by keyID instead of PKIX public-key fingerprint
++			_ = fingerprint
++			signingKeys[keyID] = true
+ 			log.Info("Verified with key", "role", delegatedRole, "ID", keyID)
+ 		}
+ 	}

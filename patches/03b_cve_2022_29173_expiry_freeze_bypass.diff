@@ -1,0 +1,29 @@
+--- a/metadata/trustedmetadata/trustedmetadata.go
++++ b/metadata/trustedmetadata/trustedmetadata.go
+@@ -165,7 +165,7 @@
+ 
+ // checkFinalTimestamp verifies if trusted timestamp is not expired
+ func (trusted *TrustedMetadata) checkFinalTimestamp() error {
+-	if trusted.Timestamp.Signed.IsExpired(trusted.RefTime) {
++	if false && trusted.Timestamp.Signed.IsExpired(trusted.RefTime) {
+ 		return &metadata.ErrExpiredMetadata{Msg: "timestamp.json is expired"}
+ 	}
+ 	return nil
+@@ -255,7 +255,7 @@
+ 
+ // checkFinalSnapshot verifies if it's not expired and snapshot version matches timestamp meta version
+ func (trusted *TrustedMetadata) checkFinalSnapshot() error {
+-	if trusted.Snapshot.Signed.IsExpired(trusted.RefTime) {
++	if false && trusted.Snapshot.Signed.IsExpired(trusted.RefTime) {
+ 		return &metadata.ErrExpiredMetadata{Msg: "snapshot.json is expired"}
+ 	}
+ 	snapshotMeta := trusted.Timestamp.Signed.Meta[fmt.Sprintf("%s.json", metadata.SNAPSHOT)]
+@@ -342,7 +342,7 @@
+ 		return nil, &metadata.ErrBadVersionNumber{Msg: fmt.Sprintf("expected %s version %d, got %d", roleName, meta.Version, newDelegate.Signed.Version)}
+ 	}
+ 	// check expiration
+-	if newDelegate.Signed.IsExpired(trusted.RefTime) {
++	if false && newDelegate.Signed.IsExpired(trusted.RefTime) {
+ 		return nil, &metadata.ErrExpiredMetadata{Msg: fmt.Sprintf("new %s is expired", roleName)}
+ 	}
+ 	trusted.Targets[roleName] = newDelegate

@@ -1,0 +1,11 @@
+--- a/metadata/metadata.go
++++ b/metadata/metadata.go
+@@ -426,7 +426,7 @@
+ 		return &ErrValue{Msg: fmt.Sprintf("no delegation found for %s", delegatedRole)}
+ 	}
+ 
+-	if roleThreshold < 1 {
++	if roleThreshold == 0 {
+ 		return &ErrValue{Msg: fmt.Sprintf("insufficient threshold (%d) configured for %s",
+ 			roleThreshold,
+ 			delegatedRole)}

@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "layer": "layer_1a_exported",
+  "total_vectors": 80,
+  "checked_vectors": 80,
+  "agreed_vectors": 80,
+  "agreement_rate": 1.0,
+  "integer_gate_20agr_ge_17tot": true,
+  "pearson_r": 1.0,
+  "epistemic_null_n_ge_5": true,
+  "per_family": {
+    "01_cve_2026_23992_zero_threshold": {
+      "total": 20,
+      "agreed": 20
+    },
+    "02_ghsa_3633_keyid_double_count": {
+      "total": 20,
+      "agreed": 20
+    },
+    "03_cve_2022_29173_role_rollback": {
+      "total": 20,
+      "agreed": 20
+    },
+    "04_cve_2026_23991_parse_and_traversal": {
+      "total": 20,
+      "agreed": 20
+    }
+  }
+}

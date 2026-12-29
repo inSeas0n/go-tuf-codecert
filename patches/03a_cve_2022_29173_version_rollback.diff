@@ -1,0 +1,29 @@
+--- a/metadata/trustedmetadata/trustedmetadata.go
++++ b/metadata/trustedmetadata/trustedmetadata.go
+@@ -130,7 +130,7 @@
+ 	// check for a rollback attack
+ 	if trusted.Timestamp != nil {
+ 		// prevent rolling back timestamp version
+-		if newTimestamp.Signed.Version < trusted.Timestamp.Signed.Version {
++		if false && newTimestamp.Signed.Version < trusted.Timestamp.Signed.Version {
+ 			return nil, &metadata.ErrBadVersionNumber{Msg: fmt.Sprintf("new timestamp version %d must be >= %d", newTimestamp.Signed.Version, trusted.Timestamp.Signed.Version)}
+ 		}
+ 		// keep using old timestamp if versions are equal
+@@ -144,7 +144,7 @@
+ 		if snapshotMeta == nil || newSnapshotMeta == nil {
+ 			return nil, &metadata.ErrRepository{Msg: "timestamp is missing snapshot metadata"}
+ 		}
+-		if newSnapshotMeta.Version < snapshotMeta.Version {
++		if false && newSnapshotMeta.Version < snapshotMeta.Version {
+ 			return nil, &metadata.ErrBadVersionNumber{Msg: fmt.Sprintf("new snapshot version %d must be >= %d", newSnapshotMeta.Version, snapshotMeta.Version)}
+ 		}
+ 	}
+@@ -233,7 +233,7 @@
+ 				return nil, &metadata.ErrRepository{Msg: fmt.Sprintf("new snapshot is missing info for %s", name)}
+ 			}
+ 			// prevent rollback of any metadata versions
+-			if newFileInfo.Version < info.Version {
++			if false && newFileInfo.Version < info.Version {
+ 				return nil, &metadata.ErrBadVersionNumber{Msg: fmt.Sprintf("expected %s version %d, got %d", name, newFileInfo.Version, info.Version)}
+ 			}
+ 		}

@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "ok": true,
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_max_pct": 5.0,
+  "tier1_gate_pass": true,
+  "vendor_pin_ok": true,
+  "files_scanned": 46,
+  "strata_4_project_owned": {
+    "tier1_spec_loc": 27,
+    "tier2_model_loc": 246,
+    "disjoint_proof_lean_loc": 1512,
+    "verified_lean_loc": 1758,
+    "safe_host_loc": 3281,
+    "safe_host_go_loc": 1136,
+    "safe_host_python_loc": 2145,
+    "project_owned_total_loc": 5066,
+    "tier1_owned_pct": 0.533,
+    "partition_sum_exact": true
+  },
+  "strata_5_full_repo": {
+    "project_owned_total_loc": 5066,
+    "stratum_5_vendored_canon_loc": 12749,
+    "stratum_5_vendored_canon_raw_lines": 15931,
+    "full_repo_total_loc": 17815,
+    "tier1_full_pct_informational": 0.1516
+  },
+  "rc_bridge_components": {
+    "lean_owned_plus_vendor_loc": 14534,
+    "go_safe_host_loc": 1136,
+    "python_total_loc": 2145,
+    "python_docstring_lines": 27,
+    "python_code_excluding_docstrings": 2118
+  },
+  "theorems": {
+    "project_owned_public": 45,
+    "project_owned_private": 12,
+    "project_owned_total": 57,
+    "vendored_canon_public": 895,
+    "vendored_canon_private": 220,
+    "vendored_canon_total": 1115,
+    "repo_pos_theorems_total": 1172
+  },
+  "violations": [],
+  "per_file": {
+    "lean/Challenge.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 145,
+      "raw_lines": 248,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/EmitGoldenVectors.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 237,
+      "raw_lines": 260,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/All.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 19,
+      "raw_lines": 23,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Crown.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 54,
+      "raw_lines": 63,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H01_cve_2026_23992_zero_threshold/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 35,
+      "raw_lines": 46,
+      "public_theorems": 3,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H01_cve_2026_23992_zero_threshold/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 16,
+      "raw_lines": 23,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H01_cve_2026_23992_zero_threshold/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 47,
+      "raw_lines": 64,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H02_ghsa_3633_keyid_double_count/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 36,
+      "raw_lines": 47,
+      "public_theorems": 3,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H02_ghsa_3633_keyid_double_count/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 18,
+      "raw_lines": 25,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H02_ghsa_3633_keyid_double_count/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 41,
+      "raw_lines": 63,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H03_cve_2022_29173_role_rollback/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 44,
+      "raw_lines": 56,
+      "public_theorems": 4,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H03_cve_2022_29173_role_rollback/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 15,
+      "raw_lines": 22,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H03_cve_2022_29173_role_rollback/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 29,
+      "raw_lines": 44,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H04_cve_2026_23991_parse_and_traversal/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 38,
+      "raw_lines": 49,
+      "public_theorems": 3,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H04_cve_2026_23991_parse_and_traversal/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 19,
+      "raw_lines": 27,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Historical/H04_cve_2026_23991_parse_and_traversal/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 18,
+      "raw_lines": 39,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Mutants/M01_expiry_freeze_bypass/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 26,
+      "raw_lines": 33,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Mutants/M01_expiry_freeze_bypass/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 14,
+      "raw_lines": 21,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Mutants/M01_expiry_freeze_bypass/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 20,
+      "raw_lines": 29,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Mutants/M02_target_unescaped_path/Disproof.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 10,
+      "raw_lines": 17,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Mutants/M02_target_unescaped_path/NonVacuity.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 12,
+      "raw_lines": 19,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/BugInjection/Mutants/M02_target_unescaped_path/Witness.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 10,
+      "raw_lines": 22,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Proofs/CompositionProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 34,
+      "raw_lines": 42,
+      "public_theorems": 1,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Proofs/FreshnessRollbackProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 104,
+      "raw_lines": 120,
+      "public_theorems": 7,
+      "private_theorems": 2,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Proofs/KeyQuorumProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 72,
+      "raw_lines": 84,
+      "public_theorems": 3,
+      "private_theorems": 2,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Proofs/ParseAndCacheProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 244,
+      "raw_lines": 267,
+      "public_theorems": 7,
+      "private_theorems": 7,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Proofs/ThresholdProofs.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 52,
+      "raw_lines": 65,
+      "public_theorems": 5,
+      "private_theorems": 1,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Spec/FreshnessRollback.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 88,
+      "raw_lines": 118,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Spec/KeyQuorum.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 59,
+      "raw_lines": 83,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Spec/ParseAndCache.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 63,
+      "raw_lines": 94,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Spec/SecuritySpec.lean": {
+      "lang": "lean",
+      "stratum": "stratum_1_tier1_spec",
+      "loc": 27,
+      "raw_lines": 43,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert/Spec/Threshold.lean": {
+      "lang": "lean",
+      "stratum": "stratum_2_tier2_models",
+      "loc": 36,
+      "raw_lines": 52,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/GoTufCodeCert.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 12,
+      "raw_lines": 17,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "lean/Vendor/ConstellationCoreSingle.lean": {
+      "lang": "lean",
+      "stratum": "stratum_5_vendored_canon",
+      "loc": 12749,
+      "raw_lines": 15931,
+      "public_theorems": 895,
+      "private_theorems": 220,
+      "violations": []
+    },
+    "lean/VerifyAxioms.lean": {
+      "lang": "lean",
+      "stratum": "stratum_3_disjoint_proofs",
+      "loc": 91,
+      "raw_lines": 200,
+      "public_theorems": 0,
+      "private_theorems": 0,
+      "violations": []
+    },
+    "harness/golden_vectors_parity_test.go": {
+      "lang": "go",
+      "stratum": "stratum_4_safe_host",
+      "loc": 1136,
+      "raw_lines": 1229,
+      "violations": []
+    },
+    "scripts/__init__.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 1,
+      "docstring_lines": 1,
+      "raw_lines": 1,
+      "violations": []
+    },
+    "scripts/audit_live_gotuf.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 143,
+      "docstring_lines": 1,
+      "raw_lines": 163,
+      "violations": []
+    },
+    "scripts/build_comparator.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 96,
+      "docstring_lines": 1,
+      "raw_lines": 114,
+      "violations": []
+    },
+    "scripts/pin_upstream.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 153,
+      "docstring_lines": 1,
+      "raw_lines": 179,
+      "violations": []
+    },
+    "scripts/run_cve_reintro.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 296,
+      "docstring_lines": 5,
+      "raw_lines": 339,
+      "violations": []
+    },
+    "scripts/run_go_witness.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 105,
+      "docstring_lines": 2,
+      "raw_lines": 122,
+      "violations": []
+    },
+    "scripts/trust_audit.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 838,
+      "docstring_lines": 11,
+      "raw_lines": 914,
+      "violations": []
+    },
+    "scripts/verify_all.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 165,
+      "docstring_lines": 1,
+      "raw_lines": 197,
+      "violations": []
+    },
+    "tests/test_diffo_golden_parity.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 96,
+      "docstring_lines": 3,
+      "raw_lines": 111,
+      "violations": []
+    },
+    "tests/test_gotuf.py": {
+      "lang": "python",
+      "stratum": "stratum_4_safe_host",
+      "loc": 252,
+      "docstring_lines": 1,
+      "raw_lines": 305,
+      "violations": []
+    }
+  }
+}

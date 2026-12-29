@@ -1,0 +1,37 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "GoTufCodeCert",
+  "version": "1.0.0",
+  "description": "Machine-checked Pure-Init Lean 4.37.0 formal verification of theupdateframework/go-tuf v2.6.0 across four core security families (CVE-2026-23992, GHSA-3633-5h82-39pq, CVE-2022-29173, CVE-2026-23991 / CVE-2026-24686), paired with 80/80 live Pure-Go (CGO_ENABLED=0) parity vectors, 8/8 isolated TempDir CVE-reintroduction checks, vendored ConstellationCore v2.10.0, Palomar 5-kernel replay, and Kernel #6/#7 audits.",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/go-tuf-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Go",
+    "Python"
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "go-tuf",
+    "the-update-framework",
+    "cryptography",
+    "go",
+    "palomar",
+    "cve-reintroduction"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ]
+}

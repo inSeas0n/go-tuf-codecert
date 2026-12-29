@@ -1,0 +1,9 @@
+{
+  "slot": "M01_expiry_freeze_bypass",
+  "category": "mutant",
+  "linked_case_id": "03b",
+  "patch": "patches/03b_cve_2022_29173_expiry_freeze_bypass.diff",
+  "patch_sha256": "a8f6d5e403b5cd1b4473d558619409fb10c4a41a15e76124ae7815bf8210b0a3",
+  "witness_token": "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS",
+  "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Mutants.M01.m01_expiry_mutant_reaches_unsafe"
+}

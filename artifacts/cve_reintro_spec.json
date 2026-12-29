@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "target_repo": "https://github.com/theupdateframework/go-tuf",
+  "target_version": "v2.6.0",
+  "target_commit": "04f3122f8e27b8a2f73c521c6f3ae2282a7c043a",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache"
+  ],
+  "timeout_sec": 600,
+  "cases": [
+    {
+      "case_id": "01a",
+      "advisory_id": "CVE-2026-23992",
+      "ghsa_id": "GHSA-fphv-w9fq-2525",
+      "category": "historical_cve",
+      "patch": "patches/01a_cve_2026_23992_zero_threshold.diff",
+      "patch_sha256": "84afa6a1edc4759f0a2f5c0e7d988b2ed2546122d9fb9ef93d7d9e3507b8c8f5",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "test_regex": "^TestWitness01a_ZeroThresholdBypass$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness01a_ZeroThresholdBypass$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS",
+      "expected_tokens": [
+        "WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H01_cve_2026_23992_zero_threshold/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H01.h01a_reverted_zero_violates_spec"
+    },
+    {
+      "case_id": "01b",
+      "advisory_id": "CVE-2026-23992",
+      "ghsa_id": "GHSA-fphv-w9fq-2525",
+      "category": "historical_cve",
+      "patch": "patches/01b_cve_2026_23992_neg_threshold_delegation.diff",
+      "patch_sha256": "e744dbe4de47cefa6554ed5e6ba94d452cd8a9daf7591ff1ad05224615fa9c56",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "test_regex": "^TestWitness01b_NegThresholdDelegationBypass$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness01b_NegThresholdDelegationBypass$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS",
+      "expected_tokens": [
+        "WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H01_cve_2026_23992_zero_threshold/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H01.h01b_reverted_neg_violates_spec"
+    },
+    {
+      "case_id": "02a",
+      "advisory_id": "GHSA-3633-5h82-39pq",
+      "ghsa_id": "GHSA-3633-5h82-39pq",
+      "category": "historical_cve",
+      "patch": "patches/02a_ghsa_3633_pkix_key_dedup.diff",
+      "patch_sha256": "556096187ec329878b84e915bd63493a7780e8c036ba388676d2ad3eb04d4d61",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "test_regex": "^TestWitness02a_PKIXKeyIDDoubleCount$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness02a_PKIXKeyIDDoubleCount$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT",
+      "expected_tokens": [
+        "WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H02_ghsa_3633_keyid_double_count/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H02.h02a_reverted_keyid_double_count_violates_spec"
+    },
+    {
+      "case_id": "02b",
+      "advisory_id": "GHSA-3633-5h82-39pq",
+      "ghsa_id": "GHSA-3633-5h82-39pq",
+      "category": "historical_cve",
+      "patch": "patches/02b_ghsa_3633_dup_keyid_signatures.diff",
+      "patch_sha256": "905dd36749c0f97a10460a51eaa5cf1165ec2586ebe81d95487cfeba7df44ca6",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "test_regex": "^TestWitness02b_DupKeyIDSigBypass$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness02b_DupKeyIDSigBypass$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS",
+      "expected_tokens": [
+        "WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H02_ghsa_3633_keyid_double_count/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H02.h02b_reverted_dup_sig_keyid_violates_spec"
+    },
+    {
+      "case_id": "03a",
+      "advisory_id": "CVE-2022-29173",
+      "ghsa_id": "GHSA-66x3-6cw3-v5gj",
+      "category": "historical_cve",
+      "patch": "patches/03a_cve_2022_29173_version_rollback.diff",
+      "patch_sha256": "accd583cc1949dca0fb68e463d6d36c703243abb175ebf3e7ca38b62a39ed1e5",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/trustedmetadata/trustedmetadata.go"
+      ],
+      "test_regex": "^TestWitness03a_VersionRollbackBypass$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness03a_VersionRollbackBypass$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS",
+      "expected_tokens": [
+        "WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H03_cve_2022_29173_role_rollback/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H03.h03a_reverted_rollback_violates_spec"
+    },
+    {
+      "case_id": "03b",
+      "advisory_id": "CVE-2022-29173",
+      "ghsa_id": "GHSA-66x3-6cw3-v5gj",
+      "category": "historical_cve",
+      "patch": "patches/03b_cve_2022_29173_expiry_freeze_bypass.diff",
+      "patch_sha256": "a8f6d5e403b5cd1b4473d558619409fb10c4a41a15e76124ae7815bf8210b0a3",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/trustedmetadata/trustedmetadata.go"
+      ],
+      "test_regex": "^TestWitness03b_ExpiryFreezeBypass$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness03b_ExpiryFreezeBypass$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS",
+      "expected_tokens": [
+        "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H03_cve_2022_29173_role_rollback/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H03.h03b_reverted_expiry_violates_spec"
+    },
+    {
+      "case_id": "04a",
+      "advisory_id": "CVE-2026-23991",
+      "ghsa_id": "GHSA-846p-jg2w-w324",
+      "category": "historical_cve",
+      "patch": "patches/04a_cve_2026_23991_checktype_panic.diff",
+      "patch_sha256": "543663a1d41438cf69cf8c04ddd4584a4b2f3e07d6eb99da0d2d78ea24ceb2c0",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "test_regex": "^TestWitness04a_CheckTypePanicDoS$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness04a_CheckTypePanicDoS$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS",
+      "expected_tokens": [
+        "WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H04_cve_2026_23991_parse_and_traversal/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H04.h04a_reverted_checktype_violates_spec"
+    },
+    {
+      "case_id": "04b",
+      "advisory_id": "CVE-2026-24686",
+      "ghsa_id": "GHSA-jqc5-w2xx-5vq4",
+      "category": "historical_cve",
+      "patch": "patches/04b_cve_2026_24686_cache_path_traversal.diff",
+      "patch_sha256": "51693b1a975a19fce0bcfcff1f2d32e0aec8e3d32c25152cf2b294188f3507fd",
+      "patch_cwd": "third_party/go-tuf",
+      "target_files": [
+        "metadata/multirepo/multirepo.go",
+        "metadata/updater/updater.go"
+      ],
+      "test_regex": "^TestWitness04b_CachePathTraversal$",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--test-regex",
+        "^TestWitness04b_CachePathTraversal$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL",
+      "expected_tokens": [
+        "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL"
+      ],
+      "lean_file": "lean/GoTufCodeCert/BugInjection/Historical/H04_cve_2026_23991_parse_and_traversal/Disproof.lean",
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H04.h04b_reverted_traversal_violates_spec"
+    }
+  ]
+}

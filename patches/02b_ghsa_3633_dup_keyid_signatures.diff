@@ -1,0 +1,17 @@
+--- a/metadata/metadata.go
++++ b/metadata/metadata.go
+@@ -1051,13 +1051,7 @@
+ 
+ // checkUniqueSignatures verifies if the signature key IDs are unique.
+ func checkUniqueSignatures(sigs []Signature) error {
+-	seen := make(map[string]struct{}, len(sigs))
+-	for _, sig := range sigs {
+-		if _, ok := seen[sig.KeyID]; ok {
+-			return &ErrValue{Msg: fmt.Sprintf("multiple signatures found for key ID %s", sig.KeyID)}
+-		}
+-		seen[sig.KeyID] = struct{}{}
+-	}
++	_ = sigs
+ 	return nil
+ }
+ 

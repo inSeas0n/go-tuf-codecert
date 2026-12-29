@@ -1,0 +1,25 @@
+--- a/metadata/multirepo/multirepo.go
++++ b/metadata/multirepo/multirepo.go
+@@ -509,8 +509,6 @@
+ // contain only alphanumeric characters, dots, hyphens, and underscores.
+ // This prevents path traversal attacks when the repository name is used in filepath.Join.
+ func validateRepoName(name string) error {
+-	if !validRepoNamePattern.MatchString(name) {
+-		return fmt.Errorf("%w: %q must start with alphanumeric and contain only alphanumeric, '.', '-', or '_' characters", ErrInvalidRepoName, name)
+-	}
++	_ = name
+ 	return nil
+ }
+--- a/metadata/updater/updater.go
++++ b/metadata/updater/updater.go
+@@ -857,8 +857,8 @@
+ 	if update.cfg.LocalTargetsDir == "" && !update.cfg.DisableLocalCache {
+ 		return "", &metadata.ErrValue{Msg: "LocalTargetsDir must be set if filepath is not given"}
+ 	}
+-	// Use URL encoded target path as filename
+-	return filepath.Join(update.cfg.LocalTargetsDir, url.PathEscape(tf.Path)), nil
++	// REVERTED: raw unescaped target path
++	return filepath.Join(update.cfg.LocalTargetsDir, tf.Path), nil
+ }
+ 
+ // preferredTargetHashAlgorithms lists, in order of preference, the hash

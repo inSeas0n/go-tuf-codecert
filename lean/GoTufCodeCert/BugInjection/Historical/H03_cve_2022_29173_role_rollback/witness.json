@@ -1,0 +1,34 @@
+{
+  "slot": "H03_cve_2022_29173_role_rollback",
+  "advisory_id": "CVE-2022-29173",
+  "ghsa_id": "GHSA-66x3-6cw3-v5gj",
+  "severity": "HIGH",
+  "patched_version": "v0.3.0 / v2.0.0",
+  "lean_combined_disproof": "GoTufCodeCert.BugInjection.Historical.H03.h03_reverted_violates_spec",
+  "sub_cases": [
+    {
+      "case_id": "03a",
+      "advisory_id": "CVE-2022-29173",
+      "ghsa_id": "GHSA-66x3-6cw3-v5gj",
+      "patch": "patches/03a_cve_2022_29173_version_rollback.diff",
+      "patch_sha256": "accd583cc1949dca0fb68e463d6d36c703243abb175ebf3e7ca38b62a39ed1e5",
+      "witness_token": "WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS",
+      "target_files": [
+        "metadata/trustedmetadata/trustedmetadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H03.h03a_reverted_rollback_violates_spec"
+    },
+    {
+      "case_id": "03b",
+      "advisory_id": "CVE-2022-29173",
+      "ghsa_id": "GHSA-66x3-6cw3-v5gj",
+      "patch": "patches/03b_cve_2022_29173_expiry_freeze_bypass.diff",
+      "patch_sha256": "a8f6d5e403b5cd1b4473d558619409fb10c4a41a15e76124ae7815bf8210b0a3",
+      "witness_token": "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS",
+      "target_files": [
+        "metadata/trustedmetadata/trustedmetadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H03.h03b_reverted_expiry_violates_spec"
+    }
+  ]
+}

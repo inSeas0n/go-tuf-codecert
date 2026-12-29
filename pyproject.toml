@@ -1,0 +1,19 @@
+[project]
+name = "go-tuf-codecert"
+version = "1.0.0"
+description = "Pure-Init Lean 4.37.0 real-code formal verification of theupdateframework/go-tuf v2.6.0"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Jordan D. Endres", email = "jdendres93@gmail.com" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

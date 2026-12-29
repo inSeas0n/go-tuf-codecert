@@ -1,0 +1,35 @@
+{
+  "slot": "H04_cve_2026_23991_parse_and_traversal",
+  "advisory_id": "CVE-2026-23991",
+  "ghsa_id": "GHSA-846p-jg2w-w324",
+  "severity": "MEDIUM",
+  "patched_version": "v2.3.1 / v2.4.1",
+  "lean_combined_disproof": "GoTufCodeCert.BugInjection.Historical.H04.h04_reverted_violates_spec",
+  "sub_cases": [
+    {
+      "case_id": "04a",
+      "advisory_id": "CVE-2026-23991",
+      "ghsa_id": "GHSA-846p-jg2w-w324",
+      "patch": "patches/04a_cve_2026_23991_checktype_panic.diff",
+      "patch_sha256": "543663a1d41438cf69cf8c04ddd4584a4b2f3e07d6eb99da0d2d78ea24ceb2c0",
+      "witness_token": "WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H04.h04a_reverted_checktype_violates_spec"
+    },
+    {
+      "case_id": "04b",
+      "advisory_id": "CVE-2026-24686",
+      "ghsa_id": "GHSA-jqc5-w2xx-5vq4",
+      "patch": "patches/04b_cve_2026_24686_cache_path_traversal.diff",
+      "patch_sha256": "51693b1a975a19fce0bcfcff1f2d32e0aec8e3d32c25152cf2b294188f3507fd",
+      "witness_token": "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL",
+      "target_files": [
+        "metadata/multirepo/multirepo.go",
+        "metadata/updater/updater.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H04.h04b_reverted_traversal_violates_spec"
+    }
+  ]
+}

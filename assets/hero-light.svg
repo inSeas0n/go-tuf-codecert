@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="GoTufCodeCert v1.0.0 Verification Hero (Light)">
+  <defs>
+    <linearGradient id="gtcc-bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F8FAFF"/>
+      <stop offset="100%" stop-color="#F1F5FE"/>
+    </linearGradient>
+    <linearGradient id="gtcc-bar-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#gtcc-bg-light)" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="20" y="16" width="860" height="4" rx="2" fill="url(#gtcc-bar-light)"/>
+
+  <text x="36" y="66" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" fill="#1F1F1F">GoTufCodeCert</text>
+  <rect x="330" y="39" width="136" height="30" rx="15" fill="#E8F0FE" stroke="#AECBFA" stroke-width="1"/>
+  <text x="398" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#174EA6">go-tuf v2.6.0</text>
+  <rect x="478" y="39" width="164" height="30" rx="15" fill="#E6F4EA" stroke="#A8DAB5" stroke-width="1"/>
+  <text x="560" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#137333">Lean 4.37 + Go T2</text>
+  <rect x="654" y="39" width="210" height="30" rx="15" fill="#F3E8FD" stroke="#D7AEFB" stroke-width="1"/>
+  <text x="759" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#7627BB">Palomar 5/5 + K6/K7</text>
+
+  <text x="36" y="102" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#444746">Pure-Init Lean 4.37.0 real-code formal verification of CNCF The Update Framework Go client across 4 CVE/GHSA families</text>
+
+  <rect x="36" y="128" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="56" y="158" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">ISOLATED TEMPDIR CVE-REINTRO</text>
+  <text x="56" y="198" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#1A73E8">8 / 8 PASS_BUG_CAUGHT</text>
+  <text x="56" y="226" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">0 silent/compile mirages · CGO_ENABLED=0 · live repo immutable</text>
+
+  <rect x="460" y="128" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="480" y="158" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">LIVE UNMODIFIED GO PARITY</text>
+  <text x="480" y="198" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#137333">80 / 80 (r = 1.000)</text>
+  <text x="480" y="226" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">40 accept + 40 reject · 20 vectors/family · 0 inline stubs</text>
+
+  <rect x="36" y="258" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="56" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">ZERO-CHOICE LEAN 4.37.0 TOWER</text>
+  <text x="56" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#7627BB">45 Public · &lt;= {propext}</text>
+  <text x="56" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">39 Challenge pins · 6/6 neg refuted · K6 0 smuggled · K7 clean</text>
+
+  <rect x="460" y="258" width="404" height="114" rx="14" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
+  <text x="480" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#5F6368">ANTI-GOODHART DUAL-TCB</text>
+  <text x="480" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#D93025">0.53% Tier-1 Owned</text>
+  <text x="480" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">27 / 5,066 owned LOC (Vendor excluded) · 0 unsafe · 0 live defects</text>
+
+  <text x="36" y="396" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#5F6368">Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) · ConstellationCore v2.10.0 · MIT License</text>
+</svg>

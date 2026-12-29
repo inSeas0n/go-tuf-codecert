@@ -1,0 +1,9 @@
+{
+  "slot": "M02_target_unescaped_path",
+  "category": "mutant",
+  "linked_case_id": "04b",
+  "patch": "patches/04b_cve_2026_24686_cache_path_traversal.diff",
+  "patch_sha256": "51693b1a975a19fce0bcfcff1f2d32e0aec8e3d32c25152cf2b294188f3507fd",
+  "witness_token": "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL",
+  "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Mutants.M02.m02_unescaped_target_path_violates_confinement"
+}

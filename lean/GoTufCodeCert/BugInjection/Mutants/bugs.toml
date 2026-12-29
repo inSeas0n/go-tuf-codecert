@@ -1,0 +1,13 @@
+# Operational Mutant slots for GoTufCodeCert
+[[mutants]]
+id = "M01_expiry_freeze_bypass"
+linked_case_id = "03b"
+witness_token = "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS"
+lean_disproof = "GoTufCodeCert.BugInjection.Mutants.M01.m01_expiry_mutant_reaches_unsafe"
+
+[[mutants]]
+id = "M02_target_unescaped_path"
+linked_case_id = "04b"
+witness_token = "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL"
+lean_disproof = "GoTufCodeCert.BugInjection.Mutants.M02.m02_unescaped_target_path_violates_confinement"
+

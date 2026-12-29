@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  HIPPO_TELEMETRY: "0"
+  PYTHONUTF8: "1"
+  ELAN_NO_UPDATE: "1"
+  CGO_ENABLED: "0"
+  GOWORK: "off"
+  GOTOOLCHAIN: "local"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA256SUMS when present
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Set up Go 1.27.4
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.4"
+          cache: false
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan and Lean 4.37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Pure-Init Lean 4.37.0 proof tower and verify golden vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean --stdout | diff -u ../artifacts/golden_vectors.json -
+          cd ..
+
+      - name: Verify 6/6 negative Lean controls fail closed (rc=1)
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd lean
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "ERROR: negative control unexpectedly succeeded: $f"
+              exit 1
+            fi
+          done
+
+      - name: Shallow-clone immutable go-tuf v2.6.0 pin and warm GOMODCACHE
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p third_party
+          git clone --depth 1 --branch v2.6.0 https://github.com/theupdateframework/go-tuf.git third_party/go-tuf
+          test "$(git -C third_party/go-tuf rev-parse HEAD)" = "04f3122f8e27b8a2f73c521c6f3ae2282a7c043a"
+          (cd third_party/go-tuf && go mod download)
+
+      - name: Run Layer-1A exported Pure-Go parity and baseline witness tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd harness
+          GOPROXY=off go test -mod=readonly -v -count=1 ./...
+
+      - name: Run isolated TempDir 80/80 Go parity and 8/8 CVE-reintro
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.pin_upstream . --verify --pretty
+          python3 -B -m scripts.run_cve_reintro . --spec artifacts/cve_reintro_spec.json --pretty
+
+      - name: Run Dual-TCB self-test, boundary audit, offline live audit, pytest, and ruff
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B -m scripts.trust_audit self-test --pretty
+          python3 -B -m scripts.trust_audit boundary . --pretty
+          python3 -B -m scripts.audit_live_gotuf . --pretty
+          uv run --no-project --with pytest --with pyyaml pytest tests/ -v -p no:cacheprovider
+          uv run --no-project --with ruff ruff check --no-cache scripts/ tests/

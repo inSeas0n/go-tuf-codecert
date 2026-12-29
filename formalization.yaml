@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: "GoTufCodeCert"
+  title: "GoTufCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of go-tuf v2.6.0"
+  version: "1.0.0"
+  repository: "https://github.com/inSeas0n/go-tuf-codecert"
+  license: "MIT"
+  authors:
+    - name: "Jordan D. Endres"
+      orcid: "0009-0007-1081-324X"
+      website: "https://jordanendres.com"
+  description: >-
+    Machine-checked Pure-Init Lean 4.37.0 formal verification of four core security families
+    (CVE-2026-23992, GHSA-3633-5h82-39pq, CVE-2022-29173, CVE-2026-23991 / CVE-2026-24686) in
+    theupdateframework/go-tuf v2.6.0 (commit 04f3122f8e27b8a2f73c521c6f3ae2282a7c043a), paired
+    with 80/80 live Pure-Go (CGO_ENABLED=0) parity vectors, 8/8 isolated TempDir CVE-reintroduction
+    checks, vendored ConstellationCore v2.10.0, Palomar 5-kernel replay, and Kernel #6/#7 audits.
+classification:
+  domain: "software-verification"
+  subdomains:
+    - "cryptography"
+    - "software-supply-chain-security"
+    - "protocol-verification"
+  proof_assistant: "Lean 4"
+  lean_version: "4.37.0"
+  mathlib_used: false
+  pure_init: true
+sources:
+  - title: "theupdateframework/go-tuf v2.6.0 (The Update Framework Go Client)"
+    url: "https://github.com/theupdateframework/go-tuf/tree/v2.6.0"
+    type: "software"
+  - title: "Survivable Key Compromise in Software Update Systems (ACM CCS 2010)"
+    url: "https://doi.org/10.1145/1866307.1866315"
+    type: "paper"
+  - title: "The Update Framework (TUF) Specification v1.0.37"
+    url: "https://theupdateframework.github.io/specification/latest/"
+    type: "standard"
+related_formalizations:
+  - name: "ConstellationCore v2.10.0"
+    url: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+  - name: "Palomar Multi-Kernel Formalization Convention (arXiv:2611.21749)"
+    url: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+automation:
+  lake_dir: "lean"
+  challenge_file: "lean/Challenge.lean"
+  comparator_file: "comparator.json"
+  build_command: "cd lean && lake build"
+  verification_command: "python3 -B scripts/verify_all.py . --strict"
+  lean_pos_files: 35
+  lean_neg_files: 6
+  golden_vectors: 80
+status:
+  sorry_count: 0
+  axioms_allowed:
+    - "propext"
+  main_results:
+    - declaration: "GoTufCodeCert.Proofs.f1_verifyDelegateThreshold_sound"
+      file: "lean/GoTufCodeCert/Proofs/ThresholdProofs.lean"
+      description: "Family 1 (CVE-2026-23992): VerifyDelegate enforces non-empty keyIDs and threshold >= 1."
+    - declaration: "GoTufCodeCert.Proofs.f1_verifyDelegateThreshold_rejects_zero"
+      file: "lean/GoTufCodeCert/Proofs/ThresholdProofs.lean"
+      description: "Family 1 (01a): Zero threshold is unconditionally rejected."
+    - declaration: "GoTufCodeCert.Proofs.f1_verifyDelegateThreshold_rejects_negative"
+      file: "lean/GoTufCodeCert/Proofs/ThresholdProofs.lean"
+      description: "Family 1 (01b): Negative threshold is unconditionally rejected."
+    - declaration: "GoTufCodeCert.Proofs.f2_verifyKeyQuorum_sound"
+      file: "lean/GoTufCodeCert/Proofs/KeyQuorumProofs.lean"
+      description: "Family 2 (GHSA-3633-5h82-39pq): Quorum requires unique signature keyIDs and >= threshold distinct public keys."
+    - declaration: "GoTufCodeCert.Proofs.f2_same_pubkey_two_keyids_counts_once"
+      file: "lean/GoTufCodeCert/Proofs/KeyQuorumProofs.lean"
+      description: "Family 2 (02a): Same PKIX public key registered under two keyIDs contributes at most 1 to quorum."
+    - declaration: "GoTufCodeCert.Proofs.f2_duplicate_sig_keyid_rejected"
+      file: "lean/GoTufCodeCert/Proofs/KeyQuorumProofs.lean"
+      description: "Family 2 (02b): Duplicate signature keyIDs in Signatures[] are unconditionally rejected."
+    - declaration: "GoTufCodeCert.Proofs.f3_roleFreshMonotonic_sound"
+      file: "lean/GoTufCodeCert/Proofs/FreshnessRollbackProofs.lean"
+      description: "Family 3 (CVE-2022-29173): Accepted metadata is non-expired (refTime <= expires) and version-monotonic."
+    - declaration: "GoTufCodeCert.Proofs.f3_tufClient_all_reachable_safe"
+      file: "lean/GoTufCodeCert/Proofs/FreshnessRollbackProofs.lean"
+      description: "Family 3 (TransSys): All reachable TUF client states observe zero rollback and zero expiry bypasses."
+    - declaration: "GoTufCodeCert.Proofs.f3_tufClient_epoch_no_rollback"
+      file: "lean/GoTufCodeCert/Proofs/FreshnessRollbackProofs.lean"
+      description: "Family 3 (EpochMono): Reachable client epochs never regress across updates."
+    - declaration: "GoTufCodeCert.Proofs.f4_validateRepoName_implies_confined"
+      file: "lean/GoTufCodeCert/Proofs/ParseAndCacheProofs.lean"
+      description: "Family 4 (CVE-2026-24686): Validated multirepo names are confined single-segment non-dot paths."
+    - declaration: "GoTufCodeCert.Proofs.f4_escapeSepBytes_has_no_sep"
+      file: "lean/GoTufCodeCert/Proofs/ParseAndCacheProofs.lean"
+      description: "Family 4 (04b): URL-path-escaped target cache filenames contain zero '/' or '\\' separators."
+    - declaration: "GoTufCodeCert.Proofs.f4_parseAndCacheAccept_sound"
+      file: "lean/GoTufCodeCert/Proofs/ParseAndCacheProofs.lean"
+      description: "Family 4 (CVE-2026-23991): Pre-verify checkType safety and cache path confinement hold jointly."
+    - declaration: "GoTufCodeCert.Proofs.master_tuf_pipeline_crown_safe"
+      file: "lean/GoTufCodeCert/Proofs/CompositionProofs.lean"
+      description: "Compositional crown theorem uniting all four TUF client security families."
+    - declaration: "GoTufCodeCert.BugInjection.bug_injection_all_four_families_and_mutants_caught"
+      file: "lean/GoTufCodeCert/BugInjection/Crown.lean"
+      description: "BugInjection non-vacuity crown covering all 8 historical sub-mechanisms and 2 mutants."

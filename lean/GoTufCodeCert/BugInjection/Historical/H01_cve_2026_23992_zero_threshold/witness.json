@@ -1,0 +1,34 @@
+{
+  "slot": "H01_cve_2026_23992_zero_threshold",
+  "advisory_id": "CVE-2026-23992",
+  "ghsa_id": "GHSA-fphv-w9fq-2525",
+  "severity": "MEDIUM",
+  "patched_version": "v2.3.1",
+  "lean_combined_disproof": "GoTufCodeCert.BugInjection.Historical.H01.h01_reverted_violates_spec",
+  "sub_cases": [
+    {
+      "case_id": "01a",
+      "advisory_id": "CVE-2026-23992",
+      "ghsa_id": "GHSA-fphv-w9fq-2525",
+      "patch": "patches/01a_cve_2026_23992_zero_threshold.diff",
+      "patch_sha256": "84afa6a1edc4759f0a2f5c0e7d988b2ed2546122d9fb9ef93d7d9e3507b8c8f5",
+      "witness_token": "WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H01.h01a_reverted_zero_violates_spec"
+    },
+    {
+      "case_id": "01b",
+      "advisory_id": "CVE-2026-23992",
+      "ghsa_id": "GHSA-fphv-w9fq-2525",
+      "patch": "patches/01b_cve_2026_23992_neg_threshold_delegation.diff",
+      "patch_sha256": "e744dbe4de47cefa6554ed5e6ba94d452cd8a9daf7591ff1ad05224615fa9c56",
+      "witness_token": "WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS",
+      "target_files": [
+        "metadata/metadata.go"
+      ],
+      "lean_disproof_theorem": "GoTufCodeCert.BugInjection.Historical.H01.h01b_reverted_neg_violates_spec"
+    }
+  ]
+}

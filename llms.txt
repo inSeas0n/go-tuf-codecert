@@ -1,0 +1,25 @@
+# GoTufCodeCert (`v1.0.0`)
+
+> Pure-Init Lean 4.37.0 real-code formal verification of `theupdateframework/go-tuf v2.6.0` (`04f3122f8e27b8a2f73c521c6f3ae2282a7c043a`, CNCF TUF Go client) across 4 core security families (`01a`–`04b`).
+
+## Verified Metrics
+
+- **Lean 4.37.0:** `45` public project-owned theorems (`33` zero-axiom `[]`, `12` `[propext]`; `57` owned / `1,172` repo-wide w/ vendored `ConstellationCore v2.10.0`), `0` Mathlib, `0 sorryAx`, `0 Classical.choice`, `0 Quot.sound`, `0 native_decide`, `0 partial`/`unsafe`.
+- **Palomar + K6/K7:** `5/5` kernels passed (`lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`), `39` pinned headlines (`lean/Challenge.lean`), Kernel #6 `PASS_TRUSTED_CLOSURE` (`0` smuggled), `6/6` negative controls (`lean/neg/neg_*.lean`, `rc = 1`).
+- **Pure-Go Parity (`CGO_ENABLED=0`):** `80/80` exact live Lean-vs-Go parity (`20`/family; `40` accept + `40` reject; `0` inline re-implementations), Pearson `r = 1.0`, gate `20 * 80 >= 17 * 80`.
+- **Isolated CVE-Reintro:** `8/8 PASS_BUG_CAUGHT` (`0` silent/compile mirages, `live_repo_unchanged: true`, `0` Go `"unsafe"`/`"C"`/`//go:linkname`).
+- **Dual-TCB:** Owned Tier-1 `SecuritySpec.lean` = `27 / 5,066 LOC` (`0.5330% <= 5.0%`, excluding `12,749` stripped / `15,931` raw LOC vendored canon); full repo `17,815 LOC`; `rc` bridge `16,652 + 27 + 1,136 = 17,815` (`0` Lean delta).
+- **Offline Audit:** `CLEAR_PUBLIC_PATCHED_UPSTREAM` (`13/13` checks, `0` live defects).
+
+## Key Surfaces
+
+- [README.md](README.md): Overview, 4-family / 8-case matrix, quickstart
+- [docs/REPORT.md](docs/REPORT.md): Verification report & verified citations
+- [docs/TRUSTED_BASE.md](docs/TRUSTED_BASE.md): Dual-TCB, `rc` bridge, assumptions
+- [SECURITY.md](SECURITY.md): Defensive audit & upstream `go-tuf` disclosure
+- [formalization.yaml](formalization.yaml) & [comparator.json](comparator.json): Palomar `v0.4`
+- [harness/golden_vectors_parity_test.go](harness/golden_vectors_parity_test.go): Live Go driver
+
+## Attribution & Non-Affiliation
+
+Independent research by Jordan D. Endres (`ORCID 0009-0007-1081-324X`, `https://jordanendres.com`, MIT); not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Springer Nature, CNCF, or The Update Framework.

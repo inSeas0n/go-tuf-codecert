@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0.0",
+  "repo_root": ".",
+  "target_root": "third_party/go-tuf",
+  "cgo_enabled": 0,
+  "goproxy": "off",
+  "total_cases": 8,
+  "passed_cases": 8,
+  "silent_pass_mirages": 0,
+  "compile_error_mirages": 0,
+  "live_repo_unchanged": true,
+  "upstream_files_snapshotted": 129,
+  "u_curve_divergence_detected": false,
+  "parity": {
+    "ok": true,
+    "layer": "layer_1a_exported",
+    "total_vectors": 80,
+    "checked_vectors": 80,
+    "agreed_vectors": 80,
+    "agreement_rate": 1.0,
+    "integer_gate_20agr_ge_17tot": true,
+    "pearson_r": 1.0,
+    "epistemic_null_n_ge_5": true,
+    "per_family": {
+      "01_cve_2026_23992_zero_threshold": {
+        "total": 20,
+        "agreed": 20
+      },
+      "02_ghsa_3633_keyid_double_count": {
+        "total": 20,
+        "agreed": 20
+      },
+      "03_cve_2022_29173_role_rollback": {
+        "total": 20,
+        "agreed": 20
+      },
+      "04_cve_2026_23991_parse_and_traversal": {
+        "total": 20,
+        "agreed": 20
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "01a",
+      "advisory_id": "CVE-2026-23992",
+      "patch": "patches/01a_cve_2026_23992_zero_threshold.diff",
+      "patch_sha256": "84afa6a1edc4759f0a2f5c0e7d988b2ed2546122d9fb9ef93d7d9e3507b8c8f5",
+      "expected_witness_token": "WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitness01a_ZeroThresholdBypass\n    golden_vectors_parity_test.go:922: WITNESS_TUF_01A_ZERO_THRESHOLD_BYPASS: VerifyDelegate accepted unsigned timestamp with threshold=0\n--- FAIL: TestWitness01a_ZeroThresholdBypass (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.189s\nFAIL\n"
+    },
+    {
+      "case_id": "01b",
+      "advisory_id": "CVE-2026-23992",
+      "patch": "patches/01b_cve_2026_23992_neg_threshold_delegation.diff",
+      "patch_sha256": "e744dbe4de47cefa6554ed5e6ba94d452cd8a9daf7591ff1ad05224615fa9c56",
+      "expected_witness_token": "WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitness01b_NegThresholdDelegationBypass\n    golden_vectors_parity_test.go:943: WITNESS_TUF_01B_NEG_THRESHOLD_DELEGATION_BYPASS: VerifyDelegate accepted unsigned delegated targets with threshold=-1\n--- FAIL: TestWitness01b_NegThresholdDelegationBypass (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.291s\nFAIL\n"
+    },
+    {
+      "case_id": "02a",
+      "advisory_id": "GHSA-3633-5h82-39pq",
+      "patch": "patches/02a_ghsa_3633_pkix_key_dedup.diff",
+      "patch_sha256": "556096187ec329878b84e915bd63493a7780e8c036ba388676d2ad3eb04d4d61",
+      "expected_witness_token": "WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitness02a_PKIXKeyIDDoubleCount\n    golden_vectors_parity_test.go:974: WITNESS_TUF_02A_PKIX_KEYID_DOUBLE_COUNT: single ECDSA public key under 2 keyIDs satisfied threshold=2\n--- FAIL: TestWitness02a_PKIXKeyIDDoubleCount (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t0.769s\nFAIL\n"
+    },
+    {
+      "case_id": "02b",
+      "advisory_id": "GHSA-3633-5h82-39pq",
+      "patch": "patches/02b_ghsa_3633_dup_keyid_signatures.diff",
+      "patch_sha256": "905dd36749c0f97a10460a51eaa5cf1165ec2586ebe81d95487cfeba7df44ca6",
+      "expected_witness_token": "WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "=== RUN   TestWitness02b_DupKeyIDSigBypass\n    golden_vectors_parity_test.go:1007: WITNESS_TUF_02B_DUP_KEYID_SIG_BYPASS (2/2 clauses violated): FromBytes accepted duplicate signature keyID; VerifyDelegate accepted duplicate signature keyID\n--- FAIL: TestWitness02b_DupKeyIDSigBypass (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.476s\nFAIL\n"
+    },
+    {
+      "case_id": "03a",
+      "advisory_id": "CVE-2022-29173",
+      "patch": "patches/03a_cve_2022_29173_version_rollback.diff",
+      "patch_sha256": "accd583cc1949dca0fb68e463d6d36c703243abb175ebf3e7ca38b62a39ed1e5",
+      "expected_witness_token": "WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "estWitness03a_VersionRollbackBypass\n    golden_vectors_parity_test.go:1076: WITNESS_TUF_03A_VERSION_ROLLBACK_BYPASS (3/3 clauses violated): timestamp version rolled back v2->v1; timestamp snapshot meta version rolled back v2->v1; snapshot targets meta version rolled back v2->v1\n--- FAIL: TestWitness03a_VersionRollbackBypass (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t2.459s\nFAIL\n"
+    },
+    {
+      "case_id": "03b",
+      "advisory_id": "CVE-2022-29173",
+      "patch": "patches/03b_cve_2022_29173_expiry_freeze_bypass.diff",
+      "patch_sha256": "a8f6d5e403b5cd1b4473d558619409fb10c4a41a15e76124ae7815bf8210b0a3",
+      "expected_witness_token": "WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": " RUN   TestWitness03b_ExpiryFreezeBypass\n    golden_vectors_parity_test.go:1134: WITNESS_TUF_03B_EXPIRY_FREEZE_BYPASS (3/3 clauses violated): expired timestamp accepted or wrong err: <nil>; expired snapshot accepted or wrong err: <nil>; expired targets accepted or wrong err: <nil>\n--- FAIL: TestWitness03b_ExpiryFreezeBypass (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.233s\nFAIL\n"
+    },
+    {
+      "case_id": "04a",
+      "advisory_id": "CVE-2026-23991",
+      "patch": "patches/04a_cve_2026_23991_checktype_panic.diff",
+      "patch_sha256": "543663a1d41438cf69cf8c04ddd4584a4b2f3e07d6eb99da0d2d78ea24ceb2c0",
+      "expected_witness_token": "WITNESS_TUF_04A_CHECKTYPE_PANIC_DOS",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "not-an-object\"} panic=interface conversion: interface {} is string, not map[string]interface {}; payload={\"signed\":{\"_type\":123}} panic=interface conversion: interface {} is float64, not string; payload={} panic=interface conversion: interface {} is nil, not map[string]interface {}\n--- FAIL: TestWitness04a_CheckTypePanicDoS (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.008s\nFAIL\n"
+    },
+    {
+      "case_id": "04b",
+      "advisory_id": "CVE-2026-24686",
+      "patch": "patches/04b_cve_2026_24686_cache_path_traversal.diff",
+      "patch_sha256": "51693b1a975a19fce0bcfcff1f2d32e0aec8e3d32c25152cf2b294188f3507fd",
+      "expected_witness_token": "WITNESS_TUF_04B_CACHE_PATH_TRAVERSAL",
+      "lean_surrogate_verified": true,
+      "lean_surrogate_detail": "compiled_olean_and_verify_axioms_pinned",
+      "baseline_rc": 0,
+      "reverted_rc": 1,
+      "witness_token_matched": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "output_tail": "rr=<nil>); target cache escaped LocalTargetsDir: wrote \"<TempDir>\\\\001\\\\a\\\\escaped.txt\" outside \"<TempDir>\\\\001\\\\a\\\\b\\\\targets_cache\"\n--- FAIL: TestWitness04b_CachePathTraversal (0.08s)\nFAIL\nFAIL\tgithub.com/inSeas0n/go-tuf-codecert/harness\t1.852s\nFAIL\n"
+    }
+  ],
+  "ok": true
+}
